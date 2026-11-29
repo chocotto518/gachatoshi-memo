@@ -26,9 +26,10 @@
   const TRADE_WANT = "牛島若利";
   function tradeText(item) {
     const others = (item.lineup || []).filter((n) => n !== TRADE_WANT);
-    return ["【交換】", item.name, `求）${TRADE_WANT}`, others.length ? `譲）${others.join("／")}` : null]
-      .filter(Boolean)
-      .join("\n");
+    const lines = [`求）${TRADE_WANT}`];
+    if (others.length) lines.push(`譲）${others.join("／")}`);
+    // 商品名のあとに空行を1つ入れて、求・譲と分ける
+    return ["【交換】", item.name, "", ...lines].join("\n");
   }
   const tradeUrl = (item) => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tradeText(item));
 
