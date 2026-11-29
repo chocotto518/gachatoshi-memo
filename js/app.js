@@ -24,12 +24,13 @@
   // Xの交換ポスト：投稿画面を文章入りで開く。
   // 譲 には牛島くん以外のラインナップを全員入れておき、投稿する人が持っていないキャラを消す
   const TRADE_WANT = "牛島若利";
+  const TRADE_NOTE = "郵送での交換を希望しています。お気軽にお声がけください。";
   function tradeText(item) {
     const others = (item.lineup || []).filter((n) => n !== TRADE_WANT);
     const lines = [`求）${TRADE_WANT}`];
     if (others.length) lines.push(`譲）${others.join("／")}`);
-    // 商品名のあとに空行を1つ入れて、求・譲と分ける
-    return ["【交換】", item.name, "", ...lines].join("\n");
+    // 商品名のあと・譲のあとに空行を1つずつ入れて、最後に定型文を置く
+    return ["【交換】", item.name, "", ...lines, "", TRADE_NOTE].join("\n");
   }
   const tradeUrl = (item) => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tradeText(item));
 
