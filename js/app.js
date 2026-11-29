@@ -21,6 +21,17 @@
   const mercariUrl = (item) =>
     "https://jp.mercari.com/search?keyword=" + encodeURIComponent(`${item.name} 牛島`);
 
+  // Xの交換ポスト：投稿画面を文章入りで開く。
+  // 譲 には牛島くん以外のラインナップを全員入れておき、投稿する人が持っていないキャラを消す
+  const TRADE_WANT = "牛島若利";
+  function tradeText(item) {
+    const others = (item.lineup || []).filter((n) => n !== TRADE_WANT);
+    return ["【交換】", item.name, `求）${TRADE_WANT}`, others.length ? `譲）${others.join("／")}` : null]
+      .filter(Boolean)
+      .join("\n");
+  }
+  const tradeUrl = (item) => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tradeText(item));
+
   const STORAGE_KEY = "gachatoshi:filter";
 
   const $ = (id) => document.getElementById(id);
@@ -366,6 +377,12 @@
         { class: "btn btn--primary", href: mercariUrl(item), target: "_blank", rel: "noopener noreferrer" },
         h("span", { text: "メルカリで探す" }),
         icon(ICON.externalWhite)
+      ),
+      h(
+        "a",
+        { class: "btn btn--secondary", href: tradeUrl(item), target: "_blank", rel: "noopener noreferrer" },
+        h("span", { text: "Xで交換ポストを作る" }),
+        icon(ICON.external)
       ),
       item.officialUrl &&
         h(
