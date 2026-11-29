@@ -176,9 +176,11 @@ ul {
 }
 
 .site-title img {
-  width: 297px;
+  width: 333px;
   height: auto;
-  margin: 0 auto; /* 中央寄せ */
+  /* 白いふちどりは文字より上に約17px・下に約19pxはみ出す。
+     文字の位置を今までどおりに保つため、そのぶんを外側にはみ出させる */
+  margin: -17px auto -19px;
 }
 
 .notice {
