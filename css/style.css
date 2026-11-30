@@ -176,11 +176,11 @@ ul {
 }
 
 .site-title img {
-  width: 333px;
+  width: 327px;
   height: auto;
-  /* 白いふちどりは文字より上に約17px・下に約19pxはみ出す。
+  /* 白いふちどりは文字より上に約14px・下に約16pxはみ出す。
      文字の位置を今までどおりに保つため、そのぶんを外側にはみ出させる */
-  margin: -17px auto -19px;
+  margin: -14px auto -16px;
 }
 
 .notice {
@@ -423,7 +423,7 @@ ul {
 
 .detail-header__logo {
   flex: 0 0 auto;
-  width: 129px;
+  width: 127px; /* 文字の大きさが前のロゴ（幅129px）と同じになる幅 */
   height: auto;
 }
 
