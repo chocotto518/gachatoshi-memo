@@ -15,6 +15,19 @@
   <!-- テスト公開中は検索エンジンに載せない。本物のデータに差し替えて正式公開するときに消す -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="牛島若利くんが入っているカプセルトイを、メーカーを越えて一覧で見られる非公式ファンサイトです。">
+  <!-- OGP：SNSでURLを共有したときに出る画像と説明（画像のURLは https から始まる完全な形で書く） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ガチャとし MEMO">
+  <meta property="og:title" content="ガチャとし MEMO">
+  <meta property="og:description" content="牛島若利くんが入っているカプセルトイを、メーカーを越えて一覧で見られる非公式ファンサイトです。">
+  <meta property="og:url" content="https://chocotto518.github.io/gachatoshi-memo/">
+  <meta property="og:image" content="https://chocotto518.github.io/gachatoshi-memo/images/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ガチャとし MEMO：牛島若利くんのガチャまとめ（非公式ファンサイト）">
+  <meta property="og:locale" content="ja_JP">
+  <!-- Xで大きな画像のカードとして表示する -->
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&display=swap" rel="stylesheet">
@@ -30,9 +43,6 @@
 
     <!-- 一覧ページ -->
     <section class="view view--list" id="view-list">
-      <!-- 制作中の表示（正式公開するときに消す） -->
-      <p class="wip-label">制作中・掲載データは仮です</p>
-
       <h1 class="site-title">
         <!-- タイトル画像（Figmaから書き出し） -->
         <img src="images/title.svg" width="327" height="68" alt="ガチャとし MEMO">
