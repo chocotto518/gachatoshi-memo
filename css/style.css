@@ -595,6 +595,23 @@ ul {
   padding: 8px;
 }
 
+/* ---------- ノートの一番下の権利表記 ---------- */
+.notebook-copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 24px;
+  color: var(--sub-text);
+  text-align: center;
+}
+
+.notebook-copyright small {
+  font-size: 11px;
+  line-height: 16px;
+}
+
 /* ---------- フッター ---------- */
 .site-footer {
   display: flex;
