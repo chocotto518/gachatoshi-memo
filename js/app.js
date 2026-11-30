@@ -112,6 +112,12 @@
 
   const formatPrice = (price) => `¥${Number(price).toLocaleString("ja-JP")}`;
 
+  // "2026-11-30" → "2026年11月30日"
+  function formatDate(iso) {
+    const m = String(iso || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : "";
+  }
+
   // "2026-11-3" → 20261103（大きいほど新しい）
   function sortKey(releaseSort) {
     const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
@@ -419,6 +425,8 @@
           plainRow("ラインナップ", `全${lineup.length}種：${lineup.join("／")}`)
         )
       ),
+      // 最終更新日（表と一緒にスクショに写りやすいよう、表のすぐ下に出す）
+      h("p", { class: "updated-at", hidden: !formatDate(item.updatedAt), text: `最終更新：${formatDate(item.updatedAt)}` }),
       actions
     );
   }

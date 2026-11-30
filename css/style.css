@@ -484,6 +484,15 @@ ul {
   overflow-wrap: anywhere;
 }
 
+/* 最終更新日：表のすぐ下に小さく右寄せ */
+.updated-at {
+  margin: 8px 0 0;
+  color: var(--sub-text);
+  font-size: 12px;
+  line-height: 12px;
+  text-align: right;
+}
+
 /* タップでコピーできる行（商品名・JANコード） */
 .copy-row td {
   cursor: pointer;
