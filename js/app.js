@@ -358,9 +358,16 @@
 
   function renderDetail(item) {
     const back = h("button", { type: "button", class: "back", onclick: goBack }, icon(ICON.back), h("span", { text: "もどる" }));
+    // 上の行：左に「もどる」、右にサイト名のロゴ（スクショにもサイト名が写るように）
+    const header = h(
+      "div",
+      { class: "detail-header" },
+      back,
+      h("img", { class: "detail-header__logo", src: "images/title.svg", alt: "ガチャとし MEMO", width: 129, height: 29 })
+    );
 
     if (!item) {
-      els.detailView.replaceChildren(back, h("p", { text: "商品が見つかりませんでした。" }));
+      els.detailView.replaceChildren(header, h("p", { text: "商品が見つかりませんでした。" }));
       return;
     }
 
@@ -395,7 +402,7 @@
     );
 
     els.detailView.replaceChildren(
-      back,
+      header,
       thumb(item, "detail-image"),
       h(
         "table",

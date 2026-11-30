@@ -410,13 +410,30 @@ ul {
   padding-bottom: 41px;
 }
 
+/* 詳細ページの上の行：左に「もどる」、右にサイト名のロゴ */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* 「もどる」のアイコンの上端がノート上端から62pxの位置。
+     margin だとノートの外に余白が抜けてしまうので padding で取る */
+  padding-top: 50px;
+}
+
+.detail-header__logo {
+  flex: 0 0 auto;
+  width: 129px;
+  height: auto;
+}
+
 /* もどる：見た目は20pxの高さ。押せる範囲は44pxにとる */
 .back {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin: 50px 0 0 -8px; /* アイコンの上端がノート上端から62pxの位置 */
+  margin: 0 0 0 -8px;
   padding: 0 8px;
   border: 0;
   border-radius: 8px;
