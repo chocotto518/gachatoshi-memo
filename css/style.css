@@ -634,13 +634,6 @@ ul {
   word-break: auto-phrase; /* 改行は入れず、画面幅に合わせて自然に折り返す（対応ブラウザでは言葉の切れ目で） */
 }
 
-.site-footer__note {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 12px;
-}
-
 
 /* ---------- コピーしました ---------- */
 .toast {
