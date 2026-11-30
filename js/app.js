@@ -363,7 +363,7 @@
       "div",
       { class: "detail-header" },
       back,
-      h("img", { class: "detail-header__logo", src: "images/title.svg", alt: "ガチャとし MEMO", width: 129, height: 29 })
+      h("img", { class: "detail-header__logo", src: "images/title.svg", alt: "ガチャとし MEMO", width: 127, height: 26 })
     );
 
     if (!item) {
