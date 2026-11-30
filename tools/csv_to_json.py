@@ -10,11 +10,13 @@
 - 見た目だけの違い（改行・余分な空白・発売時期の 07月 / 10月 下旬 など）は自動でそろえる
 - 内容に関わりそうなこと（JANの重複など）は直さずに「確認してほしいこと」として表示する
 - images/products/ に「id と同じ名前」の写真があれば、その商品の画像にする
+- updatedAt（最終更新日）は自動で付ける：新しい商品・内容が変わった商品は変換した日、変わっていない商品は前の日付のまま
 """
 import csv
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "products.json"
@@ -141,6 +143,17 @@ def main(csv_path):
                 item["image"] = f"images/products/{new_id}{ext}"
                 break
         items.append(item)
+
+    # 最終更新日：前の products.json と比べて、内容が変わった商品だけ今日の日付にする
+    today = date.today().isoformat()
+    try:
+        previous = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))}
+    except (FileNotFoundError, ValueError):
+        previous = {}
+    for item in items:
+        old = previous.get(item["id"])
+        same = old is not None and {k: v for k, v in old.items() if k != "updatedAt"} == item
+        item["updatedAt"] = old.get("updatedAt", today) if same else today
 
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(items)}件を {OUT} に書き出しました")
