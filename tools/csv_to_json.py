@@ -10,7 +10,7 @@
 - 見た目だけの違い（改行・余分な空白・発売時期の 07月 / 10月 下旬 など）は自動でそろえる
 - 内容に関わりそうなこと（JANの重複など）は直さずに「確認してほしいこと」として表示する
 - images/products/ に「id と同じ名前」の写真があれば、その商品の画像にする
-- updatedAt（最終更新日）は自動で付ける：新しい商品・内容が変わった商品は変換した日、変わっていない商品は前の日付のまま
+- updatedAt（最終更新日）は自動で付ける：新しい商品・内容が変わった商品は変換した日、変わっていない商品は前の日付のまま（写真の追加・差し替えは含めない）
 """
 import csv
 import json
@@ -150,9 +150,15 @@ def main(csv_path):
         previous = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))}
     except (FileNotFoundError, ValueError):
         previous = {}
+    # 写真（image）の追加・差し替えは「更新」に含めない
+    IGNORE = {"updatedAt", "image"}
+
+    def content(p):
+        return {k: v for k, v in p.items() if k not in IGNORE}
+
     for item in items:
         old = previous.get(item["id"])
-        same = old is not None and {k: v for k, v in old.items() if k != "updatedAt"} == item
+        same = old is not None and content(old) == content(item)
         item["updatedAt"] = old.get("updatedAt", today) if same else today
 
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
