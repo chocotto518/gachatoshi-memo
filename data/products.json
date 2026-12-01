@@ -431,5 +431,45 @@
     "officialUrl": "https://www.sk-japan.co.jp/capsule-toy/archive/2610-haikyu",
     "image": "",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "k2-station-4515732214688",
+    "name": "ハイキュー!! ラバーバンドコレクション２",
+    "maker": "ケーツーステーション",
+    "category": "その他",
+    "releaseLabel": "2026年5月",
+    "releaseSort": "2026-5-0",
+    "price": 400,
+    "jan": "4515732214688",
+    "lineup": [
+      "月島蛍・山口忠",
+      "夜久衛輔・灰羽リエーフ",
+      "牛島若利・天童覚",
+      "北信介・角名倫太郎",
+      "星海光来・昼神幸郎"
+    ],
+    "officialUrl": "",
+    "image": "",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "k-company-4930972617257",
+    "name": "ハイキュー!! ユニフォーム型ポーチ2",
+    "maker": "ケイカンパニー",
+    "category": "その他",
+    "releaseLabel": "2026年1月",
+    "releaseSort": "2026-1-0",
+    "price": 400,
+    "jan": "4930972617257",
+    "lineup": [
+      "影山飛雄",
+      "黒尾鉄朗",
+      "青根高伸",
+      "牛島若利",
+      "星海光来"
+    ],
+    "officialUrl": "",
+    "image": "",
+    "updatedAt": "2026-12-01"
   }
 ]

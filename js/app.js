@@ -26,12 +26,16 @@
   const TRADE_WANT = "牛島若利";
   const TRADE_NOTE = "郵送での交換を希望しています。お気軽にお声がけください。";
   function tradeText(item) {
-    const others = (item.lineup || []).filter((n) => n !== TRADE_WANT);
-    const lines = [`求）${TRADE_WANT}`];
+    const lineup = item.lineup || [];
+    // 「牛島若利」を含むもの（「牛島若利・天童覚」のような組も）を 求 に、残りを 譲 に入れる
+    const wants = lineup.filter((n) => n.includes(TRADE_WANT));
+    const others = lineup.filter((n) => !n.includes(TRADE_WANT));
+    const lines = [`求）${wants.length ? wants.join("／") : TRADE_WANT}`];
     if (others.length) lines.push(`譲）${others.join("／")}`);
     // 商品名のあと・譲のあとに空行を1つずつ入れて、最後に定型文を置く
     return ["【交換】", item.name, "", ...lines, "", TRADE_NOTE].join("\n");
   }
+
   const tradeUrl = (item) => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tradeText(item));
 
   const STORAGE_KEY = "gachatoshi:filter";
