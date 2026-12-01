@@ -112,7 +112,7 @@
     "category": "キーホルダー",
     "releaseLabel": "2025年6月",
     "releaseSort": "2025-6-0",
-    "price": 300,
+    "price": 0,
     "jan": "4904790092718",
     "lineup": [
       "日向翔陽",
@@ -127,7 +127,7 @@
     ],
     "officialUrl": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y092718",
     "image": "images/products/takaratomy-arts-4904790092718.webp",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-12-01"
   },
   {
     "id": "takaratomy-arts-4904790093432",
@@ -431,5 +431,45 @@
     "officialUrl": "https://www.sk-japan.co.jp/capsule-toy/archive/2610-haikyu",
     "image": "",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "k2-station-4515732214688",
+    "name": "ハイキュー!! ラバーバンドコレクション２",
+    "maker": "ケーツーステーション",
+    "category": "その他",
+    "releaseLabel": "2026年5月",
+    "releaseSort": "2026-5-0",
+    "price": 400,
+    "jan": "4515732214688",
+    "lineup": [
+      "月島・山口",
+      "夜久・灰羽",
+      "牛島・天童",
+      "北・角名",
+      "星海・昼神"
+    ],
+    "officialUrl": "",
+    "image": "",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "k-company-4930972617257",
+    "name": "ハイキュー!! ユニフォーム型ポーチ2",
+    "maker": "ケイカンパニー",
+    "category": "その他",
+    "releaseLabel": "2026年1月",
+    "releaseSort": "2026-1-0",
+    "price": 400,
+    "jan": "4930972617257",
+    "lineup": [
+      "影山飛雄",
+      "黒尾鉄朗",
+      "青根高伸",
+      "牛島若利",
+      "星海光来"
+    ],
+    "officialUrl": "",
+    "image": "",
+    "updatedAt": "2026-12-01"
   }
 ]

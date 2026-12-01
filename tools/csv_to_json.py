@@ -34,6 +34,7 @@ MAKER_KEYS = {
     "フクヤ": "fukuya",
     "ケイカンパニー": "k-company",
     "SK JAPAN": "sk-japan",
+    "ケーツーステーション": "k2-station",
 }
 
 # 「第○週」を上旬(1)・中旬(2)・下旬(3)に置きかえる目安
