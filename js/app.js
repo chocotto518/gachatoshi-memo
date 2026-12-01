@@ -114,7 +114,7 @@
     return el;
   }
 
-  const formatPrice = (price) => `¥${Number(price).toLocaleString("ja-JP")}`;
+  const formatPrice = (price) => `${Number(price).toLocaleString("ja-JP")}円`; // 例：500円・1,000円
 
   // "2026-11-30" → "2026年11月30日"
   function formatDate(iso) {
