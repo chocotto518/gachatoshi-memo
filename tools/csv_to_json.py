@@ -4,10 +4,9 @@
 
 使い方:
     python3 tools/csv_to_json.py 書き出したファイル.csv
-    python3 tools/csv_to_json.py --strict 書き出したファイル.csv   # 確認してほしいことが1つでもあれば、書き出さずに止まる（自動反映で使う）
 
 - 「メモ」の列はサイトに出さないので、products.json には入れない
-- 商品名（または古いシートのメモ）が「【入力例】」で始まる行は読み飛ばす
+- メモが「【入力例】」で始まる行は読み飛ばす
 - 見た目だけの違い（改行・余分な空白・発売時期の 07月 / 10月 下旬 など）は自動でそろえる
 - 内容に関わりそうなこと（JANの重複など）は直さずに「確認してほしいこと」として表示する
 - images/products/ に「id と同じ名前」の写真があれば、その商品の画像にする
@@ -74,7 +73,7 @@ def split_lineup(s):
     return [n for n in names if n]
 
 
-def main(csv_path, strict=False):
+def main(csv_path):
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f))
     header, body = rows[0], rows[1:]
@@ -87,19 +86,13 @@ def main(csv_path, strict=False):
         i = col.get(name)
         return clean(row[i]) if i is not None and i < len(row) else ""
 
-    for need in ("商品名", "メーカー", "カテゴリ", "発売時期", "価格（税込）", "ラインナップ"):
-        if need not in col:
-            warnings.append(f"見出しに「{need}」の列がありません（入力シートの「商品一覧」を書き出したCSVか確認してください）")
-
     items, seen_ids, seen_jan = [], {}, {}
     for n, row in enumerate(body, start=2):
         if not any(c.strip() for c in row):
             continue
         memo = get(row, "メモ（サイトには出ない）")
-        if memo.startswith("【入力例】") or get(row, "商品名").startswith("【入力例】"):
+        if memo.startswith("【入力例】"):
             continue
-        if memo:
-            warnings.append(f"{n}行目：メモ欄に書き込みがあります。このCSVはリポジトリで公開されるので、メモは入れないでください")
         name = get(row, "商品名")
         where = f"{n}行目（{name[:20]}…）" if len(name) > 20 else f"{n}行目（{name}）"
         maker = get(row, "メーカー")
@@ -169,14 +162,6 @@ def main(csv_path, strict=False):
         same = old is not None and content(old) == content(item)
         item["updatedAt"] = old.get("updatedAt", today) if same else today
 
-    if strict and warnings:
-        print("確認してほしいことがあるため、サイトには反映しませんでした。CSVを直して、もう一度アップロードしてください。\n")
-        for w in warnings:
-            print(" -", w)
-        sys.exit(1)
-    if not items:
-        sys.exit("商品が1件もありません。CSVの中身を確認してください。")
-
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(items)}件を {OUT} に書き出しました")
     if warnings:
@@ -186,9 +171,6 @@ def main(csv_path, strict=False):
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    strict = "--strict" in args
-    files = [a for a in args if a != "--strict"]
-    if len(files) != 1:
-        sys.exit("使い方: python3 tools/csv_to_json.py [--strict] 書き出したファイル.csv")
-    main(files[0], strict=strict)
+    if len(sys.argv) != 2:
+        sys.exit("使い方: python3 tools/csv_to_json.py 書き出したファイル.csv")
+    main(sys.argv[1])

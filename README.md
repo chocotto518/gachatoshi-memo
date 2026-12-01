@@ -24,16 +24,6 @@
 - `templates/products-template.xlsx` … 商品データの入力シート
 - `images/products/` … 自分で撮った商品写真。ファイル名を商品の id にすると（例：`stand-stones-4589675717414.webp`）、変換時に自動でその商品の画像になる。**公式の商品画像は入れない**
 
-## 商品データの更新のしかた（自動反映）
-1. 入力シート（`templates/products-template.xlsx` をGoogleスプレッドシートで開いたもの）の「商品一覧」を更新する
-2. 「商品一覧」シートを開いた状態で、ファイル → ダウンロード → カンマ区切り形式（.csv）
-3. パソコンのブラウザでこのリポジトリを開き、`data` フォルダ → Add file → Upload files で、書き出したCSVをアップロード（ファイル名はそのままでOK）
-4. 数分待つと、GitHub Actions（`.github/workflows/update-products.yml`）が `data/products.json` を作り直し、サイトに反映される
-
-- 入力にまちがい（必須の欄が空、JANコードの重複など）があると反映されず、GitHubから「失敗しました」のメールが届く。メールのリンク先に、どの行がどうまちがっているかが書いてある
-- アップロードしたCSVは `data/products.csv` に置きかえられる
-- **アップロードしたCSVは誰でも見られる**ので、公開したくないメモはシートに書かない
-
 ## 手元で見るには
 `products.json` をブラウザで読み込むため、`index.html` をダブルクリックで開くと表示されません。
 このフォルダで次のコマンドを実行し、ブラウザで http://localhost:8000 を開いてください。
