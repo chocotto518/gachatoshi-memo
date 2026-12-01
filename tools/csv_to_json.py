@@ -118,7 +118,7 @@ def main(csv_path):
                 warnings.append(f"{where}：必須の「{k}」が空です")
         if not item["price"]:
             warnings.append(f"{where}：価格が空です")
-        if "牛島若利" not in item["lineup"]:
+        if not any("牛島若利" in n for n in item["lineup"]):  # 「牛島若利・天童覚」のような組も含む
             warnings.append(f"{where}：ラインナップに「牛島若利」がありません")
         if jan and len(jan) not in (8, 13):
             warnings.append(f"{where}：JANコード「{jan}」のけた数が8・13ではありません")
