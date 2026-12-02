@@ -501,6 +501,24 @@
 
   /* ---------- はじめに ---------- */
 
+  /* ---------- ローディング ---------- */
+  const LOADER_DELAY_MS = 300;
+  const loader = document.getElementById("loader");
+
+  function showLoader() {
+    loader.classList.remove("is-hiding");
+    loader.hidden = false;
+  }
+
+  function hideLoader() {
+    if (loader.hidden) return;
+    loader.classList.add("is-hiding"); // ふわっと消す
+    setTimeout(() => {
+      loader.hidden = true;
+      loader.classList.remove("is-hiding");
+    }, 200);
+  }
+
   async function init() {
     layoutBinding();
     if ("ResizeObserver" in window) {
@@ -515,6 +533,9 @@
       });
     }
 
+    // 読み込みが0.3秒以上かかったときだけ、ローディングを出す
+    const loaderTimer = setTimeout(showLoader, LOADER_DELAY_MS);
+
     try {
       const res = await fetch(DATA_URL, { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
@@ -526,6 +547,9 @@
       els.count.textContent = "";
       els.cardList.replaceChildren(h("li", { text: "商品データを読み込めませんでした。" }));
       return;
+    } finally {
+      clearTimeout(loaderTimer);
+      hideLoader();
     }
 
     state.categories = buildCategories(state.items);

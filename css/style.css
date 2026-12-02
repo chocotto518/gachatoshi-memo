@@ -643,6 +643,133 @@ ul {
 }
 
 
+/* ---------- ローディング ----------
+   Figma Motion から書き出した Lottie（loading.json：241×207・60コマ/秒・57コマ）の数値を写したもの。
+   カプセル（直径35px・上がうす紫、下が濃い紫）が左上から落ちて、2回はずんで、回転しながら右へ転がって消える。
+   コマ数 → %：4=7.02 / 30=52.63 / 31=54.39 / 35=61.40 / 38=66.67 / 40=70.18 / 43=75.44 / 48=84.21 / 55=96.49 / 57=100 */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  /* カプセルの上半分（#F2E7FF）が背景に溶けないよう、背景はごくうすい紫にする */
+  background: var(--primary-50);
+  transition: opacity 0.2s ease;
+}
+
+.loader.is-hiding {
+  opacity: 0;
+}
+
+.loader__stage {
+  position: relative;
+  width: 241px;
+  height: 207px;
+  overflow: hidden;
+}
+
+/* 位置（カプセルの中心）。0→31コマは落ちる動き（だんだん速く）、そのあとはずむ */
+.loader__move {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  animation: loader-move var(--loader-time) linear infinite, loader-fade var(--loader-time) linear infinite;
+}
+
+.loader__spin {
+  animation: loader-spin var(--loader-time) cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader__squash {
+  position: absolute;
+  left: -17.5px;
+  top: -17.5px;
+  width: 35px;
+  height: 35px;
+  animation: loader-squash var(--loader-time) linear infinite;
+}
+
+.loader__half {
+  position: absolute;
+  left: 0;
+  width: 35px;
+  height: 17.5px;
+}
+
+.loader__half--top {
+  top: 0;
+  border-radius: 17.5px 17.5px 0 0;
+  background: #f2e7ff; /* Lottie：0.949, 0.906, 1 */
+}
+
+.loader__half--bottom {
+  bottom: 0;
+  border-radius: 0 0 17.5px 17.5px;
+  background: #d7b2ff; /* Lottie：0.843, 0.698, 1 */
+}
+
+:root {
+  --loader-time: 0.95s; /* 57コマ ÷ 60コマ/秒 */
+}
+
+@keyframes loader-move {
+  0% { transform: translate(42.39px, 53.36px); animation-timing-function: cubic-bezier(0.36, 0, 0.66, -0.56); }
+  54.39% { transform: translate(96.76px, 141.01px); }
+  61.40% { transform: translate(115.76px, 114.31px); }
+  66.67% { transform: translate(131.79px, 139.63px); }
+  70.18% { transform: translate(148.38px, 120.36px); }
+  75.44% { transform: translate(160.19px, 140.44px); }
+  100% { transform: translate(272.41px, 139.63px); }
+}
+
+@keyframes loader-spin {
+  from { transform: rotate(19.6deg); }
+  to { transform: rotate(-160.4deg); }
+}
+
+@keyframes loader-squash {
+  0%, 52.63% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  54.39% { transform: scaleX(0.82); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  61.40% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  66.67% { transform: scaleX(0.8); animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  70.18%, 100% { transform: scaleX(1); }
+}
+
+@keyframes loader-fade {
+  0% { opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  7.02% { opacity: 1; }
+  84.21% { opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  96.49%, 100% { opacity: 0; }
+}
+
+/* 動きを減らす設定のときは、真ん中にカプセルを置くだけ */
+@media (prefers-reduced-motion: reduce) {
+  .loader__move,
+  .loader__spin,
+  .loader__squash {
+    animation: none !important;
+  }
+  .loader__move {
+    transform: translate(120.5px, 103.5px);
+  }
+}
+
+/* 画面には出さず、読み上げにだけ使う文字 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- コピーしました ---------- */
 .toast {
   position: fixed;
