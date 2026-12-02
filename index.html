@@ -85,6 +85,21 @@
     </a>
   </footer>
 
+  <!-- ローディング：読み込みが0.3秒以上かかったときだけ出す（Figmaの loading アニメーションをCSSで再現） -->
+  <div class="loader" id="loader" hidden>
+    <div class="loader__stage" aria-hidden="true">
+      <div class="loader__move">
+        <div class="loader__spin">
+          <div class="loader__squash">
+            <span class="loader__half loader__half--top"></span>
+            <span class="loader__half loader__half--bottom"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="visually-hidden">読み込み中</p>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/app.js"></script>
