@@ -653,7 +653,8 @@ ul {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--primary-100);
+  /* カプセルの上半分（#F2E7FF）が背景に溶けないよう、背景はごくうすい紫にする */
+  background: var(--primary-50);
   transition: opacity 0.2s ease;
 }
 
