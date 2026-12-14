@@ -33,7 +33,8 @@ MAKER_KEYS = {
     "バンダイ": "bandai",
     "フクヤ": "fukuya",
     "ケイカンパニー": "k-company",
-    "SK JAPAN": "sk-japan",
+    "エスケイジャパン": "sk-japan",
+    "SK JAPAN": "sk-japan",  # 古い書き方（今は「エスケイジャパン」にそろえている）
     "ケーツーステーション": "k2-station",
 }
 
