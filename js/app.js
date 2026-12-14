@@ -114,7 +114,9 @@
     return el;
   }
 
-  const formatPrice = (price) => `${Number(price).toLocaleString("ja-JP")}円`; // 例：500円・1,000円
+  // 価格が未定（0 または空）の商品は「価格未定」と出す
+  const hasPrice = (price) => Number(price) > 0;
+  const formatPrice = (price) => (hasPrice(price) ? `${Number(price).toLocaleString("ja-JP")}円` : "価格未定"); // 例：500円・1,000円
 
   // "2026-11-30" → "2026年11月30日"
   function formatDate(iso) {
@@ -424,7 +426,7 @@
           plainRow("メーカー", item.maker),
           plainRow("カテゴリ", item.category),
           plainRow("発売日", item.releaseLabel),
-          plainRow("価格", `${formatPrice(item.price)}（税込）`),
+          plainRow("価格", hasPrice(item.price) ? `${formatPrice(item.price)}（税込）` : formatPrice(item.price)),
           jan,
           plainRow("ラインナップ", `全${lineup.length}種：${lineup.join("／")}`)
         )

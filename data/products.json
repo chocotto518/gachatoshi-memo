@@ -471,5 +471,24 @@
     "officialUrl": "",
     "image": "",
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sk-japan-2027-2",
+    "name": "ハイキュー!! もちもちマスコットゆらゆらマーカー vol.2",
+    "maker": "SK JAPAN",
+    "category": "キーホルダー",
+    "releaseLabel": "2027年2月",
+    "releaseSort": "2027-2-0",
+    "price": 0,
+    "jan": "",
+    "lineup": [
+      "月島蛍",
+      "山口忠",
+      "牛島若利",
+      "天童覚"
+    ],
+    "officialUrl": "https://www.sk-japan.co.jp/capsule-toy",
+    "image": "",
+    "updatedAt": "2026-12-14"
   }
 ]
