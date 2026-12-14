@@ -114,7 +114,9 @@
     return el;
   }
 
-  const formatPrice = (price) => `${Number(price).toLocaleString("ja-JP")}円`; // 例：500円・1,000円
+  // 価格が未定（0 または空）の商品は「価格未定」と出す
+  const hasPrice = (price) => Number(price) > 0;
+  const formatPrice = (price) => (hasPrice(price) ? `${Number(price).toLocaleString("ja-JP")}円` : "価格未定"); // 例：500円・1,000円
 
   // "2026-11-30" → "2026年11月30日"
   function formatDate(iso) {
@@ -126,6 +128,22 @@
   function sortKey(releaseSort) {
     const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
     return y * 10000 + m * 100 + p;
+  }
+
+  // これから発売か：発売時期が今日より後なら true
+  // 月だけ（上旬・中旬・下旬なし）の商品は、その月の間はまだ「これから発売」として扱う
+  // 年だけの商品も、その年の間は同じ扱い
+  function isUpcoming(releaseSort, today = new Date()) {
+    const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
+    if (!y) return false;
+    const ty = today.getFullYear();
+    const tm = today.getMonth() + 1;
+    const d = today.getDate();
+    const tp = d <= 10 ? 1 : d <= 20 ? 2 : 3; // 上旬1・中旬2・下旬3
+    if (y !== ty) return y > ty;
+    if (!m) return true;
+    if (m !== tm) return m > tm;
+    return !p || p >= tp;
   }
 
   // アイコン（Figmaから書き出したもの。check.svg だけ自作）
@@ -271,17 +289,20 @@
   const randomTape = () => TAPES[Math.floor(Math.random() * TAPES.length)];
 
   function renderCard(item) {
+    const upcoming = isUpcoming(item.releaseSort);
     return h(
       "li",
-      {},
+      upcoming ? { class: "is-upcoming" } : {},
       h(
         "button",
         {
           type: "button",
-          class: "card",
+          class: upcoming ? "card card--upcoming" : "card",
           onclick: () => openDetail(item.id),
         },
         h("span", { class: "card__ornament", "data-tape": randomTape(), "aria-hidden": "true" }),
+        // これから発売の商品だけ、右上に手書きの「coming soon」（Figmaから書き出したSVG）
+        upcoming && h("img", { class: "card__coming-soon", src: "images/coming-soon.svg", alt: "これから発売", width: 96, height: 41 }),
         h(
           "span",
           { class: "card__body" },
@@ -424,7 +445,7 @@
           plainRow("メーカー", item.maker),
           plainRow("カテゴリ", item.category),
           plainRow("発売日", item.releaseLabel),
-          plainRow("価格", `${formatPrice(item.price)}（税込）`),
+          plainRow("価格", hasPrice(item.price) ? `${formatPrice(item.price)}（税込）` : formatPrice(item.price)),
           jan,
           plainRow("ラインナップ", `全${lineup.length}種：${lineup.join("／")}`)
         )

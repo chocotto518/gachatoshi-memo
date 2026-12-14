@@ -33,7 +33,8 @@ MAKER_KEYS = {
     "バンダイ": "bandai",
     "フクヤ": "fukuya",
     "ケイカンパニー": "k-company",
-    "SK JAPAN": "sk-japan",
+    "エスケイジャパン": "sk-japan",
+    "SK JAPAN": "sk-japan",  # 古い書き方（今は「エスケイジャパン」にそろえている）
     "ケーツーステーション": "k2-station",
 }
 
@@ -117,7 +118,7 @@ def main(csv_path):
             if not item[k]:
                 warnings.append(f"{where}：必須の「{k}」が空です")
         if not item["price"]:
-            warnings.append(f"{where}：価格が空です")
+            warnings.append(f"{where}：価格が空です（サイトには「価格未定」と出ます）")
         if not any("牛島若利" in n for n in item["lineup"]):  # 「牛島若利・天童覚」のような組も含む
             warnings.append(f"{where}：ラインナップに「牛島若利」がありません")
         if jan and len(jan) not in (8, 13):
