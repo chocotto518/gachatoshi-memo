@@ -172,8 +172,6 @@ ul {
   line-height: normal;
   color: var(--text-primary);
   text-align: center;
-  word-break: auto-phrase; /* 意味のまとまりで折り返す（対応ブラウザのみ） */
-  text-wrap: balance; /* 折り返した行の長さをそろえる */
 }
 
 /* ---------- 絞り込みチップ ---------- */
