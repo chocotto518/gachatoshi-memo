@@ -171,6 +171,7 @@ ul {
   font-weight: 500;
   line-height: normal;
   color: var(--text-primary);
+  text-align: center;
 }
 
 /* ---------- 絞り込みチップ ---------- */
