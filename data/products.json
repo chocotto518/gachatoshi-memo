@@ -16,7 +16,8 @@
     ],
     "officialUrl": "https://capsule.bushiroad-creative.com/product/10150/",
     "image": "images/products/bushiroad-creative-4570194464705.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "c1707d532540",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "bushiroad-creative-4570194409959",
@@ -63,7 +64,8 @@
     ],
     "officialUrl": "https://capsule.bushiroad-creative.com/product/9202/",
     "image": "images/products/bushiroad-creative-4570194420114.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "7ae83379cf87",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "bushiroad-creative-4570194432537",
@@ -82,7 +84,8 @@
     ],
     "officialUrl": "https://capsule.bushiroad-creative.com/product/9482/",
     "image": "images/products/bushiroad-creative-4570194432537.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "4335f987f9e0",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "takaratomy-arts-4904790092251",
@@ -103,7 +106,8 @@
     ],
     "officialUrl": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y092251",
     "image": "images/products/takaratomy-arts-4904790092251.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "8810ee1726c9",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "takaratomy-arts-4904790092718",
@@ -127,7 +131,8 @@
     ],
     "officialUrl": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y092718",
     "image": "images/products/takaratomy-arts-4904790092718.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "32491436bf61",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "takaratomy-arts-4904790093432",
@@ -149,7 +154,8 @@
     ],
     "officialUrl": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y093432",
     "image": "images/products/takaratomy-arts-4904790093432.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "1c6dbf0f2f64",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "takaratomy-arts-4904790088490",
@@ -194,7 +200,8 @@
     ],
     "officialUrl": "https://www.takaratomy-arts.co.jp/items/item.html?n=Y060458",
     "image": "images/products/takaratomy-arts-4904790060458.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "01196f79cd39",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "takaratomy-arts-2018-1",
@@ -242,7 +249,8 @@
     ],
     "officialUrl": "https://stasto.co.jp/products_ss/onemuhaiqshusho/",
     "image": "images/products/stand-stones-4589675719357.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "29c0d836dbc9",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "stand-stones-4589675717414",
@@ -262,7 +270,8 @@
     ],
     "officialUrl": "https://stasto.co.jp/products_ss/onemuhiqnidone2nd/",
     "image": "images/products/stand-stones-4589675717414.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "f0f2fe30c611",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "stand-stones-4589675716530",
@@ -350,7 +359,8 @@
     ],
     "officialUrl": "https://gashapon.jp/products/detail.php?jan_code=4582770095487000",
     "image": "images/products/bandai-4582770095487.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "ba6aecf2b24b",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "fukuya-4571621498539",
@@ -369,7 +379,8 @@
     ],
     "officialUrl": "https://www.fancy-fukuya.co.jp/goods/202507haikyuu-2/",
     "image": "images/products/fukuya-4571621498539.webp",
-    "updatedAt": "2026-11-30"
+    "imageHash": "2fafd48c3d15",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "fukuya-4573611790616",
@@ -430,6 +441,7 @@
     ],
     "officialUrl": "https://www.sk-japan.co.jp/capsule-toy/archive/2610-haikyu",
     "image": "images/products/sk-japan-2026-10.webp",
+    "imageHash": "05cfba1fb5cb",
     "updatedAt": "2026-12-14"
   },
   {
@@ -450,7 +462,8 @@
     ],
     "officialUrl": "",
     "image": "images/products/k2-station-4515732214688.webp",
-    "updatedAt": "2026-12-01"
+    "imageHash": "9f0e09819382",
+    "updatedAt": "2026-12-04"
   },
   {
     "id": "k-company-4930972617257",

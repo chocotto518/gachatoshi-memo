@@ -10,9 +10,11 @@
 - 見た目だけの違い（改行・余分な空白・発売時期の 07月 / 10月 下旬 など）は自動でそろえる
 - 内容に関わりそうなこと（JANの重複など）は直さずに「確認してほしいこと」として表示する
 - images/products/ に「id と同じ名前」の写真があれば、その商品の画像にする
-- updatedAt（最終更新日）は自動で付ける：新しい商品・内容が変わった商品は変換した日、変わっていない商品は前の日付のまま（写真の追加・差し替えは含めない）
+- updatedAt（最終更新日）は自動で付ける：新しい商品・内容が変わった商品は変換した日、変わっていない商品は前の日付のまま（写真の追加・差し替えも「更新」に数える）
+- 写真の差し替え（同じファイル名のまま中身を入れかえ）にも気づけるよう、写真の中身から作った短い印（imageHash）を一緒に保存する
 """
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -67,6 +69,11 @@ def normalize_release(label, where):
         period = PERIOD.get(part or "", 0)
     text = f"{year}年" + (f"{month_n}月" if month else "") + (part or "")
     return text, f"{year}-{month_n}-{period}"
+
+
+def image_hash(path):
+    """写真の中身から短い印を作る（中身が変われば印も変わる）"""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 def split_lineup(s):
@@ -141,8 +148,10 @@ def main(csv_path):
         seen_ids[new_id] = where
         item["id"] = new_id
         for ext in IMAGE_EXTS:
-            if (IMAGE_DIR / f"{new_id}{ext}").exists():
+            path = IMAGE_DIR / f"{new_id}{ext}"
+            if path.exists():
                 item["image"] = f"images/products/{new_id}{ext}"
+                item["imageHash"] = image_hash(path)
                 break
         items.append(item)
 
@@ -152,8 +161,8 @@ def main(csv_path):
         previous = {p["id"]: p for p in json.loads(OUT.read_text(encoding="utf-8"))}
     except (FileNotFoundError, ValueError):
         previous = {}
-    # 写真（image）の追加・差し替えは「更新」に含めない
-    IGNORE = {"updatedAt", "image"}
+    # 写真の追加・差し替え（image・imageHash の変化）も「更新」に数える
+    IGNORE = {"updatedAt"}
 
     def content(p):
         return {k: v for k, v in p.items() if k not in IGNORE}

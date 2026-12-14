@@ -19,7 +19,7 @@
 
 ## 中身
 - `index.html` / `css/style.css` / `js/app.js` … サイト本体（ビルド不要）
-- `data/products.json` … 商品データ。入力シートのCSVから `python3 tools/csv_to_json.py 書き出したファイル.csv` で作る（最終更新日 `updatedAt` は、内容が変わった商品だけ変換した日に自動で更新される）
+- `data/products.json` … 商品データ。入力シートのCSVから `python3 tools/csv_to_json.py 書き出したファイル.csv` で作る（最終更新日 `updatedAt` は、内容や写真が変わった商品だけ変換した日に自動で更新される）
 - `images/title.svg` … タイトル（Figmaから書き出したもの）
 - `templates/products-template.xlsx` … 商品データの入力シート
 - `images/products/` … 自分で撮った商品写真。ファイル名を商品の id にすると（例：`stand-stones-4589675717414.webp`）、変換時に自動でその商品の画像になる。**公式の商品画像は入れない**
