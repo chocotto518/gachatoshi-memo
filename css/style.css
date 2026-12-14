@@ -290,14 +290,24 @@ ul {
 .card__ornament[data-tape="stripe"] { background-image: url("../images/tape/stripe.svg"); }
 .card__ornament[data-tape="dot"] { background-image: url("../images/tape/dot.svg"); }
 
-/* これから発売の商品：右上に手書きの「coming soon」と矢印（カードの外にはみ出して置く） */
+/* これから発売の商品：右上に手書きの「coming soon」と矢印（カードの外にはみ出して置く）
+   ・ふつうはカードの右から19px
+   ・せまい画面では、矢印がテープ（中央・幅96px）に重ならないよう右に寄せる（カードの右端まで）
+   ・それでも重なるほどせまいときは、全体を小さくする（最小64px）
+   cqw = カードの幅の1%（.card--upcoming をものさしにする） */
+.card--upcoming {
+  container-type: inline-size;
+}
+
 .card__coming-soon {
+  /* 幅：矢印の左端（SVGの左から8px分）がテープの右端より4px以上右に来る大きさまで */
+  --cs-w: clamp(64px, calc((50cqw - 52px) * 96 / 88), 96px);
   position: absolute;
-  top: -17px;
-  right: 19px;
+  top: calc(24px - var(--cs-w) * 41 / 96); /* 矢印の先の高さは、大きさが変わっても同じ位置に */
+  right: clamp(0px, calc(50cqw - 140px), 19px);
   z-index: 1;
-  width: 96px;
-  height: 41px;
+  width: var(--cs-w);
+  height: auto;
   pointer-events: none;
 }
 
