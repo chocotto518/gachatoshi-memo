@@ -130,6 +130,22 @@
     return y * 10000 + m * 100 + p;
   }
 
+  // これから発売か：発売時期が今日より後なら true
+  // 月だけ（上旬・中旬・下旬なし）の商品は、その月の間はまだ「これから発売」として扱う
+  // 年だけの商品も、その年の間は同じ扱い
+  function isUpcoming(releaseSort, today = new Date()) {
+    const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
+    if (!y) return false;
+    const ty = today.getFullYear();
+    const tm = today.getMonth() + 1;
+    const d = today.getDate();
+    const tp = d <= 10 ? 1 : d <= 20 ? 2 : 3; // 上旬1・中旬2・下旬3
+    if (y !== ty) return y > ty;
+    if (!m) return true;
+    if (m !== tm) return m > tm;
+    return !p || p >= tp;
+  }
+
   // アイコン（Figmaから書き出したもの。check.svg だけ自作）
   const ICON = {
     back: "images/icons/back.svg",
@@ -273,17 +289,20 @@
   const randomTape = () => TAPES[Math.floor(Math.random() * TAPES.length)];
 
   function renderCard(item) {
+    const upcoming = isUpcoming(item.releaseSort);
     return h(
       "li",
-      {},
+      upcoming ? { class: "is-upcoming" } : {},
       h(
         "button",
         {
           type: "button",
-          class: "card",
+          class: upcoming ? "card card--upcoming" : "card",
           onclick: () => openDetail(item.id),
         },
         h("span", { class: "card__ornament", "data-tape": randomTape(), "aria-hidden": "true" }),
+        // これから発売の商品だけ、右上に手書きの「coming soon」（Figmaから書き出したSVG）
+        upcoming && h("img", { class: "card__coming-soon", src: "images/coming-soon.svg", alt: "これから発売", width: 96, height: 41 }),
         h(
           "span",
           { class: "card__body" },

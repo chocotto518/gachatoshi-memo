@@ -290,6 +290,22 @@ ul {
 .card__ornament[data-tape="stripe"] { background-image: url("../images/tape/stripe.svg"); }
 .card__ornament[data-tape="dot"] { background-image: url("../images/tape/dot.svg"); }
 
+/* これから発売の商品：右上に手書きの「coming soon」と矢印（カードの外にはみ出して置く） */
+.card__coming-soon {
+  position: absolute;
+  top: -17px;
+  right: 19px;
+  z-index: 1;
+  width: 96px;
+  height: 41px;
+  pointer-events: none;
+}
+
+/* 一番上のカードがこれから発売のとき、「coming soon」が件数の文字に重ならないよう少し下げる */
+.card-list > .is-upcoming:first-child {
+  margin-top: 16px;
+}
+
 /* 押したとき：少し小さくなって、影が消える */
 .card:active,
 .card.is-pressed {
