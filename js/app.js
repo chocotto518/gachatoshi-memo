@@ -130,21 +130,25 @@
     return y * 10000 + m * 100 + p;
   }
 
-  // これから発売か：発売時期が今日より後なら true
-  // 月だけ（上旬・中旬・下旬なし）の商品は、その月の間はまだ「これから発売」として扱う
-  // 年だけの商品も、その年の間は同じ扱い
-  function isUpcoming(releaseSort, today = new Date()) {
-    const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
-    if (!y) return false;
+  // 発売の時期の印：今月発売なら "new"、来月以降なら "upcoming"（coming soon）、それ以外は ""
+  // ・今月発売は、上旬・中旬・下旬に関係なく、その月の間ずっと "new"
+  // ・年だけ（月がない）の商品は、今年なら "upcoming"、来年以降も "upcoming"
+  function releaseStatus(releaseSort, today = new Date()) {
+    const [y, m] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
+    if (!y) return "";
     const ty = today.getFullYear();
     const tm = today.getMonth() + 1;
-    const d = today.getDate();
-    const tp = d <= 10 ? 1 : d <= 20 ? 2 : 3; // 上旬1・中旬2・下旬3
-    if (y !== ty) return y > ty;
-    if (!m) return true;
-    if (m !== tm) return m > tm;
-    return !p || p >= tp;
+    if (y !== ty) return y > ty ? "upcoming" : "";
+    if (!m) return "upcoming";
+    if (m === tm) return "new";
+    return m > tm ? "upcoming" : "";
   }
+
+  // 印の画像（Figmaから書き出した手書き文字と矢印。文字はアウトライン化済み）
+  const RELEASE_BADGE = {
+    new: { src: "images/new.svg", alt: "今月発売", width: 44, height: 49 },
+    upcoming: { src: "images/coming-soon.svg", alt: "これから発売", width: 104, height: 48 },
+  };
 
   // アイコン（Figmaから書き出したもの。check.svg だけ自作）
   const ICON = {
@@ -289,20 +293,21 @@
   const randomTape = () => TAPES[Math.floor(Math.random() * TAPES.length)];
 
   function renderCard(item) {
-    const upcoming = isUpcoming(item.releaseSort);
+    const status = releaseStatus(item.releaseSort);
+    const badge = RELEASE_BADGE[status];
     return h(
       "li",
-      upcoming ? { class: "is-upcoming" } : {},
+      badge ? { class: "has-badge" } : {},
       h(
         "button",
         {
           type: "button",
-          class: upcoming ? "card card--upcoming" : "card",
+          class: badge ? `card card--${status}` : "card",
           onclick: () => openDetail(item.id),
         },
         h("span", { class: "card__ornament", "data-tape": randomTape(), "aria-hidden": "true" }),
-        // これから発売の商品だけ、右上に手書きの「coming soon」（Figmaから書き出したSVG）
-        upcoming && h("img", { class: "card__coming-soon", src: "images/coming-soon.svg", alt: "これから発売", width: 96, height: 41 }),
+        // 今月発売は「new」、これから発売は「coming soon」を右上に（手書き風のSVG）
+        badge && h("img", { class: `card__badge card__badge--${status}`, ...badge }),
         h(
           "span",
           { class: "card__body" },
