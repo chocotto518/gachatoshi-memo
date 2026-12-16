@@ -130,11 +130,11 @@
     return y * 10000 + m * 100 + p;
   }
 
-  // 発売の時期の印：来月以降の発売なら "upcoming"（coming soon）、発売日から2か月の間は "new"、それ以外は ""
-  // ・発売日は、上旬→1日・中旬→11日・下旬→21日・月だけ→1日 とみなす（例：11月下旬 → 11/21〜1/20 が new）
+  // 発売の時期の印：来月以降の発売なら "upcoming"（coming soon）、発売予定日から約1か月の間は "new"、それ以外は ""
+  // ・発売日は、上旬→1日・中旬→11日・下旬→21日・月だけ→1日 とみなす（例：11月下旬 → 11/21〜12/20 が new）
   // ・今月発売の商品は、発売日の前でも "new"
   // ・年だけ（月がない）の商品は "upcoming"
-  const NEW_MONTHS = 2;
+  const NEW_MONTHS = 1;
   function releaseStatus(releaseSort, today = new Date()) {
     const [y, m, p] = String(releaseSort || "").split("-").map((n) => parseInt(n, 10) || 0);
     if (!y) return "";
