@@ -288,29 +288,34 @@ ul {
 .card__ornament[data-tape="stripe"] { background-image: url("../images/tape/stripe.svg"); }
 .card__ornament[data-tape="dot"] { background-image: url("../images/tape/dot.svg"); }
 
-/* これから発売の商品：右上に手書きの「coming soon」と矢印（カードの外にはみ出して置く）
-   ・ふつうはカードの右から19px
+/* 発売から約1か月以内・これから発売の商品：右上に手書きの「new」「coming soon」と矢印（カードの外にはみ出して置く）
+   ・ふつうはカードの右から19px。矢印の先は、カードの上の線から16px内側に来る
    ・せまい画面では、矢印がテープ（中央・幅96px）に重ならないよう右に寄せる（カードの右端まで）
-   ・それでも重なるほどせまいときは、全体を小さくする（最小64px）
-   cqw = カードの幅の1%（.card--upcoming をものさしにする） */
+   ・それでも重なるほどせまいときは、全体を小さくする（元の大きさの2/3まで）
+   cqw = カードの幅の1%（印のあるカードをものさしにする）
+   --b-w：元の幅／--b-tip：矢印の先の高さ／--b-ax：テープの高さにある矢印の、いちばん左の位置（どれもSVGの数字・単位なし） */
+.card--new,
 .card--upcoming {
   container-type: inline-size;
 }
 
-.card__coming-soon {
-  /* 幅：矢印の左端（SVGの左から8px分）がテープの右端より4px以上右に来る大きさまで */
-  --cs-w: clamp(64px, calc((50cqw - 52px) * 96 / 88), 96px);
+.card__badge {
+  /* 幅：矢印の左端がテープの右端より4px以上右に来る大きさまで */
+  --w: clamp(calc(var(--b-w) * 1px * 2 / 3), calc((50cqw - 52px) * var(--b-w) / (var(--b-w) - var(--b-ax))), calc(var(--b-w) * 1px));
   position: absolute;
-  top: calc(24px - var(--cs-w) * 41 / 96); /* 矢印の先の高さは、大きさが変わっても同じ位置に */
-  right: clamp(0px, calc(50cqw - 140px), 19px);
+  top: calc(23px - var(--w) * var(--b-tip) / var(--b-w)); /* 矢印の先の高さは、大きさが変わっても同じ位置に */
+  right: clamp(0px, calc(50cqw - 52px - var(--w) + var(--w) * var(--b-ax) / var(--b-w)), 19px);
   z-index: 1;
-  width: var(--cs-w);
+  width: var(--w);
   height: auto;
   pointer-events: none;
 }
 
-/* 一番上のカードがこれから発売のとき、「coming soon」が件数の文字に重ならないよう少し下げる */
-.card-list > .is-upcoming:first-child {
+.card__badge--upcoming { --b-w: 104; --b-tip: 47; --b-ax: 14; }
+.card__badge--new { --b-w: 44; --b-tip: 48; --b-ax: 3; }
+
+/* 一番上のカードに印があるとき、印が件数の文字に重ならないよう少し下げる */
+.card-list > .has-badge:first-child {
   margin-top: 16px;
 }
 

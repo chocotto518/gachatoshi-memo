@@ -503,5 +503,26 @@
     "officialUrl": "https://www.sk-japan.co.jp/capsule-toy",
     "image": "",
     "updatedAt": "2026-12-14"
+  },
+  {
+    "id": "takaratomy-arts-4904790911033",
+    "name": "でふぉラバ! ハイキュー!! マスコット 青葉城西高校・白鳥沢学園高校・梟谷学園高校",
+    "maker": "タカラトミーアーツ",
+    "category": "キーホルダー",
+    "releaseLabel": "2026年11月",
+    "releaseSort": "2026-11-0",
+    "price": 300,
+    "jan": "4904790911033",
+    "lineup": [
+      "及川徹",
+      "岩泉一",
+      "牛島若利",
+      "天童覚",
+      "木兎光太郎",
+      "赤葦京治"
+    ],
+    "officialUrl": "",
+    "image": "",
+    "updatedAt": "2026-12-16"
   }
 ]
