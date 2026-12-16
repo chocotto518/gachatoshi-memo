@@ -288,7 +288,7 @@ ul {
 .card__ornament[data-tape="stripe"] { background-image: url("../images/tape/stripe.svg"); }
 .card__ornament[data-tape="dot"] { background-image: url("../images/tape/dot.svg"); }
 
-/* 今月発売・これから発売の商品：右上に手書きの「new」「coming soon」と矢印（カードの外にはみ出して置く）
+/* 発売から2か月以内・これから発売の商品：右上に手書きの「new」「coming soon」と矢印（カードの外にはみ出して置く）
    ・ふつうはカードの右から19px。矢印の先は、カードの上の線から16px内側に来る
    ・せまい画面では、矢印がテープ（中央・幅96px）に重ならないよう右に寄せる（カードの右端まで）
    ・それでも重なるほどせまいときは、全体を小さくする（元の大きさの2/3まで）

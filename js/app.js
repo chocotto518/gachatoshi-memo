@@ -150,7 +150,7 @@
 
   // 印の画像（Figmaから書き出した手書き文字と矢印。文字はアウトライン化済み）
   const RELEASE_BADGE = {
-    new: { src: "images/new.svg", alt: "今月発売", width: 44, height: 49 },
+    new: { src: "images/new.svg", alt: "新発売", width: 44, height: 49 },
     upcoming: { src: "images/coming-soon.svg", alt: "これから発売", width: 104, height: 48 },
   };
 
